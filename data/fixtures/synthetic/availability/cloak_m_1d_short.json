@@ -1,0 +1,31 @@
+{
+  "request": {
+    "package_id": "pkg-demo-1d",
+    "pickup_date": "2026-12-24",
+    "slot_id": "afternoon",
+    "outbound": "STORE",
+    "return": "STORE",
+    "lines": [
+      {
+        "kind": "ITEM",
+        "offering_id": "item-demo-cloak",
+        "variant_id": "var-demo-cloak-m",
+        "quantity": 1
+      }
+    ]
+  },
+  "status": 200,
+  "response": {
+    "available": false,
+    "shortages": [
+      {
+        "line_ref": "0",
+        "label": "Áo choàng phù thủy đen · M · Đen",
+        "requested": 1,
+        "available": 0
+      }
+    ],
+    "pickup_at": "2026-12-24T07:00:00Z",
+    "due_at": "2026-12-25T07:00:00Z"
+  }
+}

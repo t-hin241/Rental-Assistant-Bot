@@ -1,0 +1,90 @@
+{
+  "request": {
+    "package_id": "pkg-demo-3d",
+    "pickup_date": "2026-12-20",
+    "slot_id": "morning",
+    "outbound": "STORE",
+    "return": "STORE",
+    "lines": [
+      {
+        "kind": "BUNDLE",
+        "offering_id": "bundle-demo-luffy",
+        "selections": {
+          "top": "var-demo-luffy-top-m",
+          "pants": "var-demo-luffy-pants-l"
+        },
+        "quantity": 1
+      }
+    ]
+  },
+  "status": 200,
+  "response": {
+    "lines": [
+      {
+        "label": "Bộ Luffy Wano (Áo Luffy Wano: M, Quần Luffy Wano: L)",
+        "quantity": 1,
+        "list_rent": {
+          "amount": 450000,
+          "currency": "VND"
+        },
+        "discount": {
+          "amount": 0,
+          "currency": "VND"
+        },
+        "rent": {
+          "amount": 450000,
+          "currency": "VND"
+        },
+        "security": {
+          "amount": 500000,
+          "currency": "VND"
+        }
+      }
+    ],
+    "pickup_at": "2026-12-20T02:00:00Z",
+    "due_at": "2026-12-23T02:00:00Z",
+    "gross_rent": {
+      "amount": 450000,
+      "currency": "VND"
+    },
+    "discount_total": {
+      "amount": 0,
+      "currency": "VND"
+    },
+    "rent_total": {
+      "amount": 450000,
+      "currency": "VND"
+    },
+    "reservation_deposit": {
+      "amount": 135000,
+      "currency": "VND"
+    },
+    "reservation_treatment": "APPLIED_TO_RENT",
+    "security_total": {
+      "amount": 500000,
+      "currency": "VND"
+    },
+    "delivery_outbound_fee": {
+      "amount": 0,
+      "currency": "VND"
+    },
+    "delivery_return_fee": {
+      "amount": 0,
+      "currency": "VND"
+    },
+    "due_to_confirm": {
+      "amount": 135000,
+      "currency": "VND"
+    },
+    "due_before_handover": {
+      "amount": 950000,
+      "currency": "VND"
+    },
+    "refundable_total": {
+      "amount": 500000,
+      "currency": "VND"
+    },
+    "hold_minutes": 15,
+    "policy_version": "demo-2026-11-02"
+  }
+}

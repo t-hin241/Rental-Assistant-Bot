@@ -1,0 +1,13 @@
+# Allowlist: only what the serving image needs.
+*
+!requirements/runtime.txt
+!requirements/serve-cpu.txt
+!shared/
+!services/
+!data/policies/
+!data/fixtures/
+!data/size/
+# Source shop's charts of the demo catalog: not in images (T3)
+data/size/size_charts.csv
+**/__pycache__
+**/*.pyc

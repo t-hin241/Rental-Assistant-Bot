@@ -1,0 +1,14 @@
+# Override: let the gateway call the local Webee stack (webee_rentor/compose.yaml,
+# project "webee-rentor", network "webee"). Start the website stack first.
+services:
+  gateway:
+    environment:
+      CATALOG_PROVIDER: go_api
+      # The website's nginx container ("web") inside the website network.
+      WEBEE_API_BASE_URL: http://web:8080/api/v1
+    networks: [default, webee]
+
+networks:
+  webee:
+    name: webee-rentor_webee
+    external: true

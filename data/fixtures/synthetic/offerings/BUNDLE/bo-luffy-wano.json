@@ -1,0 +1,127 @@
+{
+  "id": "bundle-demo-luffy",
+  "kind": "BUNDLE",
+  "slug": "bo-luffy-wano",
+  "name": "Bộ Luffy Wano",
+  "categories": [
+    {
+      "id": "cat-demo-onepiece",
+      "slug": "one-piece",
+      "name": "One Piece"
+    }
+  ],
+  "images": [],
+  "from_price": {
+    "amount": 200000,
+    "currency": "VND"
+  },
+  "from_package_label": "1 ngày",
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "Đỏ",
+    "Xanh"
+  ],
+  "component_count": 2,
+  "description": "Áo kimono và quần (dữ liệu demo).",
+  "variants": [],
+  "components": [
+    {
+      "key": "top",
+      "item_name": "Áo Luffy Wano",
+      "quantity": 1,
+      "options": [
+        {
+          "id": "var-demo-luffy-top-s",
+          "sku": "DEMO-LUFFY-TOP-S",
+          "size": "S",
+          "color": "Đỏ",
+          "status": "ACTIVE"
+        },
+        {
+          "id": "var-demo-luffy-top-m",
+          "sku": "DEMO-LUFFY-TOP-M",
+          "size": "M",
+          "color": "Đỏ",
+          "status": "ACTIVE"
+        },
+        {
+          "id": "var-demo-luffy-top-l",
+          "sku": "DEMO-LUFFY-TOP-L",
+          "size": "L",
+          "color": "Đỏ",
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "key": "pants",
+      "item_name": "Quần Luffy Wano",
+      "quantity": 1,
+      "options": [
+        {
+          "id": "var-demo-luffy-pants-m",
+          "sku": "DEMO-LUFFY-PANTS-M",
+          "size": "M",
+          "color": "Xanh",
+          "status": "ACTIVE"
+        },
+        {
+          "id": "var-demo-luffy-pants-l",
+          "sku": "DEMO-LUFFY-PANTS-L",
+          "size": "L",
+          "color": "Xanh",
+          "status": "ACTIVE"
+        }
+      ]
+    }
+  ],
+  "prices": [
+    {
+      "package": {
+        "id": "pkg-demo-1d",
+        "code": "1D",
+        "label": "1 ngày",
+        "duration_hours": 24,
+        "status": "ACTIVE"
+      },
+      "price": {
+        "amount": 200000,
+        "currency": "VND"
+      }
+    },
+    {
+      "package": {
+        "id": "pkg-demo-3d",
+        "code": "3D",
+        "label": "3 ngày",
+        "duration_hours": 72,
+        "status": "ACTIVE"
+      },
+      "price": {
+        "amount": 450000,
+        "currency": "VND"
+      }
+    },
+    {
+      "package": {
+        "id": "pkg-demo-7d",
+        "code": "7D",
+        "label": "7 ngày",
+        "duration_hours": 168,
+        "status": "ACTIVE"
+      },
+      "price": {
+        "amount": 860000,
+        "currency": "VND"
+      }
+    }
+  ],
+  "security_deposit": {
+    "amount": 500000,
+    "currency": "VND"
+  }
+}

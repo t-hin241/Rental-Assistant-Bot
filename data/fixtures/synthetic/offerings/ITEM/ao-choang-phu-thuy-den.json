@@ -1,0 +1,98 @@
+{
+  "id": "item-demo-cloak",
+  "kind": "ITEM",
+  "slug": "ao-choang-phu-thuy-den",
+  "name": "Áo choàng phù thủy đen",
+  "categories": [
+    {
+      "id": "cat-demo-halloween",
+      "slug": "halloween",
+      "name": "Halloween"
+    }
+  ],
+  "images": [],
+  "from_price": {
+    "amount": 150000,
+    "currency": "VND"
+  },
+  "from_package_label": "1 ngày",
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "Đen"
+  ],
+  "component_count": 0,
+  "description": "Áo choàng dài có mũ trùm (dữ liệu demo).",
+  "variants": [
+    {
+      "id": "var-demo-cloak-s",
+      "sku": "DEMO-CLOAK-S",
+      "size": "S",
+      "color": "Đen",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "var-demo-cloak-m",
+      "sku": "DEMO-CLOAK-M",
+      "size": "M",
+      "color": "Đen",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "var-demo-cloak-l",
+      "sku": "DEMO-CLOAK-L",
+      "size": "L",
+      "color": "Đen",
+      "status": "ACTIVE"
+    }
+  ],
+  "components": [],
+  "prices": [
+    {
+      "package": {
+        "id": "pkg-demo-1d",
+        "code": "1D",
+        "label": "1 ngày",
+        "duration_hours": 24,
+        "status": "ACTIVE"
+      },
+      "price": {
+        "amount": 150000,
+        "currency": "VND"
+      }
+    },
+    {
+      "package": {
+        "id": "pkg-demo-3d",
+        "code": "3D",
+        "label": "3 ngày",
+        "duration_hours": 72,
+        "status": "ACTIVE"
+      },
+      "price": {
+        "amount": 350000,
+        "currency": "VND"
+      }
+    },
+    {
+      "package": {
+        "id": "pkg-demo-7d",
+        "code": "7D",
+        "label": "7 ngày",
+        "duration_hours": 168,
+        "status": "ACTIVE"
+      },
+      "price": {
+        "amount": 650000,
+        "currency": "VND"
+      }
+    }
+  ],
+  "security_deposit": {
+    "amount": 900000,
+    "currency": "VND"
+  }
+}

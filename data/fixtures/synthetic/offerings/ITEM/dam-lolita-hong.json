@@ -1,0 +1,97 @@
+{
+  "id": "item-demo-lolita",
+  "kind": "ITEM",
+  "slug": "dam-lolita-hong",
+  "name": "Đầm Lolita hồng",
+  "categories": [
+    {
+      "id": "cat-demo-lolita",
+      "slug": "lolita",
+      "name": "Lolita"
+    }
+  ],
+  "images": [],
+  "from_price": {
+    "amount": 180000,
+    "currency": "VND"
+  },
+  "from_package_label": "1 ngày",
+  "sizes": [
+    "Nữ S",
+    "Nữ M"
+  ],
+  "colors": [
+    "Hồng"
+  ],
+  "component_count": 0,
+  "description": "Đầm xòe có ren (dữ liệu demo).",
+  "variants": [
+    {
+      "id": "var-demo-lolita-s",
+      "sku": "DEMO-LOLITA-S",
+      "size": "Nữ S",
+      "color": "Hồng",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "var-demo-lolita-m",
+      "sku": "DEMO-LOLITA-M",
+      "size": "Nữ M",
+      "color": "Hồng",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "var-demo-lolita-l",
+      "sku": "DEMO-LOLITA-L",
+      "size": "Nữ L",
+      "color": "Hồng",
+      "status": "ARCHIVED"
+    }
+  ],
+  "components": [],
+  "prices": [
+    {
+      "package": {
+        "id": "pkg-demo-1d",
+        "code": "1D",
+        "label": "1 ngày",
+        "duration_hours": 24,
+        "status": "ACTIVE"
+      },
+      "price": {
+        "amount": 180000,
+        "currency": "VND"
+      }
+    },
+    {
+      "package": {
+        "id": "pkg-demo-3d",
+        "code": "3D",
+        "label": "3 ngày",
+        "duration_hours": 72,
+        "status": "ACTIVE"
+      },
+      "price": {
+        "amount": 420000,
+        "currency": "VND"
+      }
+    },
+    {
+      "package": {
+        "id": "pkg-demo-7d",
+        "code": "7D",
+        "label": "7 ngày",
+        "duration_hours": 168,
+        "status": "ACTIVE"
+      },
+      "price": {
+        "amount": 780000,
+        "currency": "VND"
+      }
+    }
+  ],
+  "security_deposit": {
+    "amount": 1200000,
+    "currency": "VND"
+  }
+}

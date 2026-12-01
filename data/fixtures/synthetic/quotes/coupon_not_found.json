@@ -1,0 +1,26 @@
+{
+  "request": {
+    "package_id": "pkg-demo-3d",
+    "pickup_date": "2026-12-20",
+    "slot_id": "morning",
+    "outbound": "STORE",
+    "return": "STORE",
+    "lines": [
+      {
+        "kind": "ITEM",
+        "offering_id": "item-demo-cloak",
+        "variant_id": "var-demo-cloak-m",
+        "quantity": 1
+      }
+    ],
+    "coupon_code": "KHONGCO"
+  },
+  "status": 400,
+  "response": {
+    "error": {
+      "code": "promotions.coupon_not_found",
+      "message": "the coupon code is not valid"
+    },
+    "request_id": "req-demo-0001"
+  }
+}

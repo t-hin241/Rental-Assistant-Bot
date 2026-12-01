@@ -1,0 +1,6 @@
+{
+  "source": "synthetic",
+  "note": "Hand-made for unit tests and CI. Shapes follow web/src/lib/api/types.ts; every value (prices, deposits, policy numbers, ids) is a demo assumption, not the store's data. Never use these files to generate training data: record real ones with `make export-catalog` / `make record-fixtures` (data/fixtures/recorded/).",
+  "policy_version": "demo-2026-11-02",
+  "created": "2026-11-30"
+}

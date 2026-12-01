@@ -1,0 +1,18 @@
+# Kaggle GPU jobs (smoke, nlu, llm, paraphrase), installed by scripts/kaggle_setup.py.
+# Pin exact versions after the first successful run on Kaggle (Stage 1, step 6):
+# copy them from outputs/env_report.json -> "packages".
+#
+# torch stays unpinned until then: the Kaggle image ships a CUDA build and pip
+# keeps it ("Requirement already satisfied"). Never pull a CPU wheel here.
+-r base.txt
+torch
+transformers
+peft
+trl
+bitsandbytes
+accelerate
+datasets
+seqeval
+optimum
+huggingface_hub
+numpy

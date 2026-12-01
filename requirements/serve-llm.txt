@@ -1,0 +1,4 @@
+# Stage 7: llama.cpp (GGUF, CPU build) for the llm-service. Kept apart because
+# llama-cpp-python compiles at install time; not needed until a model exists.
+-r serve-cpu.txt
+llama-cpp-python

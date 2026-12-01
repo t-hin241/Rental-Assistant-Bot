@@ -1,0 +1,59 @@
+# Stage 12: every PR runs lint, tests (fixtures, no website, no GPU),
+# the OpenAPI contract check, the quick eval and the image build.
+# Pushing images and deploying are not configured: they need an owner decision.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements/*.txt
+      - run: pip install -r requirements/base.txt -r requirements/serve-cpu.txt
+      - run: ruff format --check .
+      - run: ruff check .
+      - run: pytest
+      - run: python scripts/export_openapi.py --check
+      - run: python -m pipelines.policy_docs check
+        env:
+          CATALOG_PROVIDER: fixture
+      - name: Quick eval (fails on a metric regression)
+        run: python -m eval.run_eval --quick
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: eval/reports/latest.md
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f docker/Dockerfile -t rental-assistant:ci .
+      - name: Image has no GPU stack
+        run: |
+          for pkg in torch transformers peft bitsandbytes; do
+            if docker run --rm rental-assistant:ci python -c "import $pkg" 2>/dev/null; then
+              echo "serving image must not contain $pkg"; exit 1
+            fi
+          done
+          docker run --rm --entrypoint id rental-assistant:ci -u | grep -qv '^0$'

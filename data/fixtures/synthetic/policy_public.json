@@ -1,0 +1,59 @@
+{
+  "version": "demo-2026-11-02",
+  "hold_minutes": 15,
+  "max_unpaid_holds": 2,
+  "reservation": {
+    "kind": "RENT_PERCENT",
+    "amount": null,
+    "rent_percent": 30,
+    "treatment": "APPLIED_TO_RENT"
+  },
+  "cancellation": {
+    "tiers": [
+      {
+        "min_notice_hours": 168,
+        "fee_percent": 0
+      },
+      {
+        "min_notice_hours": 72,
+        "fee_percent": 10
+      },
+      {
+        "min_notice_hours": 24,
+        "fee_percent": 30
+      },
+      {
+        "min_notice_hours": 0,
+        "fee_percent": 50
+      }
+    ],
+    "no_show_after_hours": 2,
+    "no_show_fee_percent": 70
+  },
+  "late_fee": {
+    "grace_minutes": 30,
+    "tiers": [
+      {
+        "up_to_hours": 4,
+        "percent": 25
+      },
+      {
+        "up_to_hours": 8,
+        "percent": 50
+      },
+      {
+        "up_to_hours": 12,
+        "percent": 75
+      },
+      {
+        "up_to_hours": 24,
+        "percent": 100
+      }
+    ],
+    "extra_period_hours": 24,
+    "extra_percent": 100
+  },
+  "loss_verification_hours": 48,
+  "reschedule_cutoff_hours": 72,
+  "modification_cutoff_hours": 24
+}

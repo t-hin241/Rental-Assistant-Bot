@@ -1,0 +1,14 @@
+{
+  "name": "Webee Rental (demo)",
+  "address": "Địa chỉ demo",
+  "phone": "",
+  "email": "",
+  "hours": "Thứ 3 - Chủ nhật",
+  "online_payment_available": false,
+  "payment_methods": [
+    "CASH",
+    "BANK_TRANSFER"
+  ],
+  "payment_channels": [],
+  "payment_instructions": "Thanh toán tại quầy hoặc chuyển khoản (demo)."
+}

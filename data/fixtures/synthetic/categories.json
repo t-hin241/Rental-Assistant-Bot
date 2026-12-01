@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cat-demo-onepiece",
+    "slug": "one-piece",
+    "name": "One Piece",
+    "image": null,
+    "offering_count": 1
+  },
+  {
+    "id": "cat-demo-lolita",
+    "slug": "lolita",
+    "name": "Lolita",
+    "image": null,
+    "offering_count": 1
+  },
+  {
+    "id": "cat-demo-halloween",
+    "slug": "halloween",
+    "name": "Halloween",
+    "image": null,
+    "offering_count": 1
+  }
+]
