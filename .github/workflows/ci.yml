@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7  # v6.0.3+ supports SHA-256 repositories (this repo)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -47,7 +47,7 @@ jobs:
     timeout-minutes: 20
     needs: test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7  # v6.0.3+ supports SHA-256 repositories (this repo)
       - run: docker build -f docker/Dockerfile -t rental-assistant:ci .
       - name: Image has no GPU stack
         run: |
