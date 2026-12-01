@@ -1,0 +1,8 @@
+# Local development, pipelines, tests and CI (no GPU, no model runtime).
+# Versions are not pinned yet: pin them when Stage 1 is first run end to end.
+-r runtime.txt
+typer>=0.12
+pandas
+pytest
+ruff==0.17.6  # keep equal to .pre-commit-config.yaml
+pre-commit

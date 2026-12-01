@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Local environment and secrets (commit only .env.example with fake values)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Data produced by pipelines (regenerable; processed datasets live on HF Hub)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Content of the demo catalog's source shop: not ours to publish (public repo)
+data/size/size_charts.csv
+data/fixtures/recorded/
+
+# Models, checkpoints, experiment tracking
+models/
+outputs/
+checkpoints/
+mlruns/
+*.onnx
+*.gguf
+*.safetensors
+*.bin
+*.joblib
+
+# Eval reports: keep only the latest summary
+eval/reports/*
+!eval/reports/.gitkeep
+!eval/reports/latest.md
+!eval/reports/retrieval_*.md
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+#others
+docs/
+AGENTS.md
+CLAUDE.md

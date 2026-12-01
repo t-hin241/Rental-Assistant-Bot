@@ -1,0 +1,32 @@
+[project]
+name = "rental-assistant"
+version = "0.1.0"
+description = "AI rental assistant for Webee Rental"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+# Dependencies are split by environment in requirements/ (Stage 1):
+# base.txt, train-gpu.txt (Kaggle), serve-cpu.txt (deploy image).
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "DTZ"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S311"]
+# Kaggle setup and dev pipelines call pip/git with fixed argument lists.
+"scripts/**" = ["S603", "S607"]
+# Data generation uses seeded random on purpose (reproducible, not security related).
+"pipelines/**" = ["S311"]
+# Customer-facing Vietnamese sentences and intent regexes read better unwrapped.
+"services/orchestrator/replies.py" = ["E501"]
+"services/nlu/rules.py" = ["E501"]
+"pipelines/nlu/templates.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "pkg-demo-1d",
+    "code": "1D",
+    "label": "1 ngày",
+    "duration_hours": 24,
+    "status": "ACTIVE"
+  },
+  {
+    "id": "pkg-demo-3d",
+    "code": "3D",
+    "label": "3 ngày",
+    "duration_hours": 72,
+    "status": "ACTIVE"
+  },
+  {
+    "id": "pkg-demo-7d",
+    "code": "7D",
+    "label": "7 ngày",
+    "duration_hours": 168,
+    "status": "ACTIVE"
+  }
+]

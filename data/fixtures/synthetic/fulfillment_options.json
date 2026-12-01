@@ -1,0 +1,9 @@
+{
+  "outbound": [
+    "STORE"
+  ],
+  "return": [
+    "STORE"
+  ],
+  "zones": []
+}

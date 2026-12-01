@@ -1,0 +1,88 @@
+{
+  "request": {
+    "package_id": "pkg-demo-3d",
+    "pickup_date": "2026-12-20",
+    "slot_id": "morning",
+    "outbound": "STORE",
+    "return": "STORE",
+    "lines": [
+      {
+        "kind": "ITEM",
+        "offering_id": "item-demo-cloak",
+        "variant_id": "var-demo-cloak-m",
+        "quantity": 1
+      }
+    ],
+    "coupon_code": "DEMO10"
+  },
+  "status": 200,
+  "response": {
+    "lines": [
+      {
+        "label": "Áo choàng phù thủy đen · M · Đen",
+        "quantity": 1,
+        "list_rent": {
+          "amount": 350000,
+          "currency": "VND"
+        },
+        "discount": {
+          "amount": 35000,
+          "currency": "VND"
+        },
+        "rent": {
+          "amount": 315000,
+          "currency": "VND"
+        },
+        "security": {
+          "amount": 900000,
+          "currency": "VND"
+        }
+      }
+    ],
+    "pickup_at": "2026-12-20T02:00:00Z",
+    "due_at": "2026-12-23T02:00:00Z",
+    "gross_rent": {
+      "amount": 350000,
+      "currency": "VND"
+    },
+    "discount_total": {
+      "amount": 35000,
+      "currency": "VND"
+    },
+    "rent_total": {
+      "amount": 315000,
+      "currency": "VND"
+    },
+    "reservation_deposit": {
+      "amount": 94500,
+      "currency": "VND"
+    },
+    "reservation_treatment": "APPLIED_TO_RENT",
+    "security_total": {
+      "amount": 900000,
+      "currency": "VND"
+    },
+    "delivery_outbound_fee": {
+      "amount": 0,
+      "currency": "VND"
+    },
+    "delivery_return_fee": {
+      "amount": 0,
+      "currency": "VND"
+    },
+    "due_to_confirm": {
+      "amount": 94500,
+      "currency": "VND"
+    },
+    "due_before_handover": {
+      "amount": 1215000,
+      "currency": "VND"
+    },
+    "refundable_total": {
+      "amount": 900000,
+      "currency": "VND"
+    },
+    "hold_minutes": 15,
+    "policy_version": "demo-2026-11-02"
+  }
+}

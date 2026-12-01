@@ -1,0 +1,27 @@
+{
+  "request": {
+    "package_id": "pkg-demo-3d",
+    "pickup_date": "2026-12-20",
+    "slot_id": "morning",
+    "outbound": "STORE",
+    "return": "STORE",
+    "lines": [
+      {
+        "kind": "BUNDLE",
+        "offering_id": "bundle-demo-luffy",
+        "selections": {
+          "top": "var-demo-luffy-top-m",
+          "pants": "var-demo-luffy-pants-l"
+        },
+        "quantity": 1
+      }
+    ]
+  },
+  "status": 200,
+  "response": {
+    "available": true,
+    "shortages": [],
+    "pickup_at": "2026-12-20T02:00:00Z",
+    "due_at": "2026-12-23T02:00:00Z"
+  }
+}

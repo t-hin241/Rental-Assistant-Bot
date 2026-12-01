@@ -1,0 +1,3 @@
+# CPU extras for Stage 3/6 work on a laptop: tokenizer counts and retrieval eval.
+-r base.txt
+-r serve-cpu.txt

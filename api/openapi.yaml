@@ -1,0 +1,1156 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "rental-assistant gateway",
+    "version": "1.0.0",
+    "description": "Chat API of the Webee Rental assistant, called only by the Go backend. Auth: X-API-Key. Money: {amount: int VND, currency: VND}. Business dates YYYY-MM-DD in Asia/Ho_Chi_Minh; instants RFC 3339 UTC. Errors: {error: {code, message, fields}, request_id}."
+  },
+  "paths": {
+    "/v1/chat": {
+      "post": {
+        "summary": "Chat",
+        "operationId": "chat_v1_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or message too long",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong X-API-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited per session_id / user.ref",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Assistant unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Turn timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/chat/stream": {
+      "post": {
+        "summary": "Chat Stream",
+        "description": "SSE: `delta` events with reply text, then one `done` event with the full\nChatResponse (cards, booking_prefill...). Template replies are ready at once;\nthe event shape stays the same when an LLM streams tokens.",
+        "operationId": "chat_stream_v1_chat_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "SSE: `event: delta` {text} chunks, then one `event: done` with ChatResponse",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or message too long",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong X-API-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited per session_id / user.ref",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Assistant unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Turn timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/admin/reindex": {
+      "post": {
+        "summary": "Reindex",
+        "operationId": "reindex_v1_admin_reindex_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Reindex V1 Admin Reindex Post"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or message too long",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong X-API-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited per session_id / user.ref",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Assistant unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Turn timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/healthz": {
+      "get": {
+        "summary": "Healthz",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Healthz Healthz Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "summary": "Readyz",
+        "operationId": "readyz_readyz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BookingInput": {
+        "properties": {
+          "package_id": {
+            "type": "string",
+            "title": "Package Id"
+          },
+          "pickup_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Pickup Date"
+          },
+          "slot_id": {
+            "type": "string",
+            "title": "Slot Id"
+          },
+          "outbound": {
+            "$ref": "#/components/schemas/LegMode",
+            "default": "STORE"
+          },
+          "return": {
+            "$ref": "#/components/schemas/LegMode",
+            "default": "STORE"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/BookingLineInput"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Lines"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeliveryAddress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "coupon_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coupon Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "package_id",
+          "pickup_date",
+          "slot_id",
+          "lines"
+        ],
+        "title": "BookingInput"
+      },
+      "BookingLineInput": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/OfferingKind"
+          },
+          "offering_id": {
+            "type": "string",
+            "title": "Offering Id"
+          },
+          "variant_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant Id"
+          },
+          "selections": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selections"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Quantity"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "offering_id",
+          "quantity"
+        ],
+        "title": "BookingLineInput"
+      },
+      "BookingPrefill": {
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/BookingInput"
+          },
+          "quote": {
+            "$ref": "#/components/schemas/Quote"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "input",
+          "quote"
+        ],
+        "title": "BookingPrefill",
+        "description": "The frontend uses `input` to call `POST /bookings` with the customer's\nsession. Amounts in `quote` are for display; the website recomputes them."
+      },
+      "BookingResultEvent": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "booking_result",
+            "title": "Type"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "BookingResultEvent",
+        "description": "Sent by the frontend after it called `POST /bookings` itself."
+      },
+      "ChatContext": {
+        "properties": {
+          "offering": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OfferingRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ChatContext"
+      },
+      "ChatRequest": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 8,
+            "title": "Session Id"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Message",
+            "default": ""
+          },
+          "user": {
+            "$ref": "#/components/schemas/ChatUser"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChatContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "event": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BookingResultEvent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "locale": {
+            "type": "string",
+            "const": "vi-VN",
+            "title": "Locale",
+            "default": "vi-VN"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id"
+        ],
+        "title": "ChatRequest"
+      },
+      "ChatResponse": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "reply": {
+            "type": "string",
+            "title": "Reply"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/OfferingCardOut"
+            },
+            "type": "array",
+            "title": "Cards"
+          },
+          "suggested_actions": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestedAction"
+            },
+            "type": "array",
+            "title": "Suggested Actions"
+          },
+          "booking_prefill": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BookingPrefill"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "reply",
+          "model_version"
+        ],
+        "title": "ChatResponse"
+      },
+      "ChatUser": {
+        "properties": {
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "authenticated": {
+            "type": "boolean",
+            "title": "Authenticated",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ChatUser",
+        "description": "`ref` is a pseudonym made by Go (HMAC of the user id), never a real id."
+      },
+      "DeliveryAddress": {
+        "properties": {
+          "recipient_name": {
+            "type": "string",
+            "title": "Recipient Name"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "line": {
+            "type": "string",
+            "title": "Line"
+          },
+          "ward_code": {
+            "type": "string",
+            "title": "Ward Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "recipient_name",
+          "phone",
+          "line",
+          "ward_code"
+        ],
+        "title": "DeliveryAddress",
+        "description": "Only the frontend fills this (T5): the chatbot never collects addresses."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LegMode": {
+        "type": "string",
+        "enum": [
+          "STORE",
+          "COURIER"
+        ],
+        "title": "LegMode"
+      },
+      "Money": {
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "title": "Amount"
+          },
+          "currency": {
+            "type": "string",
+            "const": "VND",
+            "title": "Currency"
+          }
+        },
+        "type": "object",
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "title": "Money",
+        "description": "Whole VND amount. `amount` is an int; floats are rejected."
+      },
+      "OfferingCardOut": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "offering",
+            "title": "Type",
+            "default": "offering"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/OfferingKind"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "selections": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selections"
+          },
+          "variant_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant Id"
+          },
+          "rent_total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "security_total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reservation_deposit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "slug"
+        ],
+        "title": "OfferingCardOut"
+      },
+      "OfferingKind": {
+        "type": "string",
+        "enum": [
+          "ITEM",
+          "BUNDLE"
+        ],
+        "title": "OfferingKind"
+      },
+      "OfferingRef": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/OfferingKind"
+          },
+          "slug": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Slug"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "slug"
+        ],
+        "title": "OfferingRef"
+      },
+      "Quote": {
+        "properties": {
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteLine"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "pickup_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Pickup At"
+          },
+          "due_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Due At"
+          },
+          "gross_rent": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "discount_total": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "rent_total": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "reservation_deposit": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "reservation_treatment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReservationTreatment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "security_total": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "delivery_outbound_fee": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "delivery_return_fee": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "due_to_confirm": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "due_before_handover": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "refundable_total": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "hold_minutes": {
+            "type": "integer",
+            "title": "Hold Minutes"
+          },
+          "policy_version": {
+            "type": "string",
+            "title": "Policy Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lines",
+          "pickup_at",
+          "due_at",
+          "gross_rent",
+          "discount_total",
+          "rent_total",
+          "reservation_deposit",
+          "reservation_treatment",
+          "security_total",
+          "delivery_outbound_fee",
+          "delivery_return_fee",
+          "due_to_confirm",
+          "due_before_handover",
+          "refundable_total",
+          "hold_minutes",
+          "policy_version"
+        ],
+        "title": "Quote"
+      },
+      "QuoteLine": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "quantity": {
+            "type": "integer",
+            "title": "Quantity"
+          },
+          "list_rent": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "discount": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "rent": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "security": {
+            "$ref": "#/components/schemas/Money"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "quantity",
+          "list_rent",
+          "discount",
+          "rent",
+          "security"
+        ],
+        "title": "QuoteLine"
+      },
+      "ReservationTreatment": {
+        "type": "string",
+        "enum": [
+          "APPLIED_TO_RENT",
+          "REFUNDED_AFTER_RETURN"
+        ],
+        "title": "ReservationTreatment"
+      },
+      "SourceRef": {
+        "properties": {
+          "doc": {
+            "type": "string",
+            "title": "Doc"
+          },
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "policy_version": {
+            "type": "string",
+            "title": "Policy Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "doc",
+          "section",
+          "policy_version"
+        ],
+        "title": "SourceRef"
+      },
+      "SuggestedAction": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "quick_reply",
+              "open_url"
+            ],
+            "title": "Type"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "label"
+        ],
+        "title": "SuggestedAction"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "AssistantError": {
+        "type": "object",
+        "required": [
+          "error",
+          "request_id"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "assistant.unauthorized",
+                  "assistant.invalid_request",
+                  "assistant.message_too_long",
+                  "assistant.body_too_large",
+                  "assistant.rate_limited",
+                  "assistant.timeout",
+                  "assistant.unavailable",
+                  "assistant.reindex_unavailable"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "request_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  }
+}

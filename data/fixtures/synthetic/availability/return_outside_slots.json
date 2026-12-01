@@ -1,0 +1,25 @@
+{
+  "request": {
+    "package_id": "pkg-demo-1d",
+    "pickup_date": "2026-12-27",
+    "slot_id": "morning",
+    "outbound": "STORE",
+    "return": "STORE",
+    "lines": [
+      {
+        "kind": "ITEM",
+        "offering_id": "item-demo-cloak",
+        "variant_id": "var-demo-cloak-m",
+        "quantity": 1
+      }
+    ]
+  },
+  "status": 400,
+  "response": {
+    "error": {
+      "code": "rentals.return_outside_slots",
+      "message": "the due time does not fall on an open return slot"
+    },
+    "request_id": "req-demo-0001"
+  }
+}

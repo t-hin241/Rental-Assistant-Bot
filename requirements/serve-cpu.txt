@@ -1,0 +1,10 @@
+# Serving image (CPU only). Never add torch/transformers/CUDA here (Stage 10).
+-r runtime.txt
+fastapi>=0.115
+uvicorn>=0.30
+onnxruntime>=1.18
+tokenizers>=0.19
+huggingface_hub>=0.24
+numpy
+redis>=5
+psycopg[binary]>=3.2

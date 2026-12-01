@@ -1,0 +1,106 @@
+{
+  "items": [
+    {
+      "id": "bundle-demo-luffy",
+      "kind": "BUNDLE",
+      "slug": "bo-luffy-wano",
+      "name": "Bộ Luffy Wano",
+      "categories": [
+        {
+          "id": "cat-demo-onepiece",
+          "slug": "one-piece",
+          "name": "One Piece"
+        }
+      ],
+      "images": [],
+      "from_price": {
+        "amount": 200000,
+        "currency": "VND"
+      },
+      "from_package_label": "1 ngày",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Đỏ",
+        "Xanh"
+      ],
+      "component_count": 2
+    },
+    {
+      "id": "item-demo-lolita",
+      "kind": "ITEM",
+      "slug": "dam-lolita-hong",
+      "name": "Đầm Lolita hồng",
+      "categories": [
+        {
+          "id": "cat-demo-lolita",
+          "slug": "lolita",
+          "name": "Lolita"
+        }
+      ],
+      "images": [],
+      "from_price": {
+        "amount": 180000,
+        "currency": "VND"
+      },
+      "from_package_label": "1 ngày",
+      "sizes": [
+        "Nữ S",
+        "Nữ M"
+      ],
+      "colors": [
+        "Hồng"
+      ],
+      "component_count": 0
+    },
+    {
+      "id": "item-demo-cloak",
+      "kind": "ITEM",
+      "slug": "ao-choang-phu-thuy-den",
+      "name": "Áo choàng phù thủy đen",
+      "categories": [
+        {
+          "id": "cat-demo-halloween",
+          "slug": "halloween",
+          "name": "Halloween"
+        }
+      ],
+      "images": [],
+      "from_price": {
+        "amount": 150000,
+        "currency": "VND"
+      },
+      "from_package_label": "1 ngày",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Đen"
+      ],
+      "component_count": 0
+    }
+  ],
+  "page": 1,
+  "page_size": 100,
+  "total": 3,
+  "facets": {
+    "sizes": [
+      "L",
+      "M",
+      "Nữ M",
+      "Nữ S",
+      "S"
+    ],
+    "colors": [
+      "Hồng",
+      "Xanh",
+      "Đen",
+      "Đỏ"
+    ]
+  }
+}
